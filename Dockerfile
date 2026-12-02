@@ -27,7 +27,7 @@ LABEL org.opencontainers.image.description="A minimal Docker image with Python a
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=11.18.0
 # renovate: datasource=pypi depName=pip versioning=pep440
-ARG PIP_VERSION=26.1.2
+ARG PIP_VERSION=26.2
 # Supply-chain cooldown window in days (see the RUN that writes the configs below).
 ARG COOLDOWN_DAYS=7
 
