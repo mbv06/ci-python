@@ -18,7 +18,10 @@ ARG PYTHON_IMAGE_3_13=python:3.13-slim-trixie@sha256:6771159cd4fa5d9bba1258caf0b
 ARG PYTHON_IMAGE_3_14=python:3.14-slim-trixie@sha256:cea0e6040540fb2b965b6e7fb5ffa00871e632eef63719f0ea54bca189ce14a6
 ARG PYTHON_IMAGE=${PYTHON_IMAGE_3_13}
 
-FROM ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc AS uv
+# uv from Docker Hub (astral/uv): Astral publishes the same digests there as on
+# ghcr.io/astral-sh/uv, but only Docker Hub exposes release dates, which Renovate
+# needs to apply minimumReleaseAge to uv itself.
+FROM astral/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc AS uv
 FROM node:24.18.0-trixie-slim@sha256:ae91dcc111a68c9d2d81ff2a17bda61be126426176fde6fe7d08ab13b7f50573 AS node
 FROM ${PYTHON_IMAGE}
 

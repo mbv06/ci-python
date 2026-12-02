@@ -29,10 +29,11 @@
       "enabled": false
     },
     {
-      "description": "GHCR publishes no release timestamps, so minimumReleaseAge would hold uv back forever. Packages uv installs keep their cooldown via exclude-newer in /etc/uv/uv.toml.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "description": "npm majors change install behaviour for every project built on this image (npm 12 blocks dependency lifecycle scripts by default); approve them from the Dependency Dashboard when ready.",
+      "matchDatasources": ["npm"],
+      "matchDepNames": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Group all non-major updates into a single PR",
