@@ -21,16 +21,16 @@ ARG PYTHON_IMAGE=${PYTHON_IMAGE_3_13}
 # uv from Docker Hub (astral/uv): Astral publishes the same digests there as on
 # ghcr.io/astral-sh/uv, but only Docker Hub exposes release dates, which Renovate
 # needs to apply minimumReleaseAge to uv itself.
-FROM astral/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc AS uv
-FROM node:24.18.0-trixie-slim@sha256:ae91dcc111a68c9d2d81ff2a17bda61be126426176fde6fe7d08ab13b7f50573 AS node
+FROM astral/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS node
 FROM ${PYTHON_IMAGE}
 
 LABEL org.opencontainers.image.description="A minimal Docker image with Python and essential CI tools, ready for running tests, builds, and other automation tasks."
 
 # renovate: datasource=npm depName=npm
-ARG NPM_VERSION=11.18.0
+ARG NPM_VERSION=11.21.3
 # renovate: datasource=pypi depName=pip versioning=pep440
-ARG PIP_VERSION=26.2
+ARG PIP_VERSION=26.3
 # Supply-chain cooldown window in days (see the RUN that writes the configs below).
 ARG COOLDOWN_DAYS=7
 
