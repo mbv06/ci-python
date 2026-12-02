@@ -29,6 +29,12 @@
       "enabled": false
     },
     {
+      "description": "GHCR publishes no release timestamps, so minimumReleaseAge would hold uv back forever. Packages uv installs keep their cooldown via exclude-newer in /etc/uv/uv.toml.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Group all non-major updates into a single PR",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "all non-major dependencies"
@@ -50,7 +56,7 @@
       "description": "Track tool versions annotated with # renovate: in the Dockerfile (npm, pip).",
       "managerFilePatterns": ["/(^|/)Dockerfile$/"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>npm|pypi) depName=(?<depName>\\S+?)(?: versioning=(?<versioning>[a-z-]+?))?(?: extractVersion=(?<extractVersion>\\S+?))?\\s+ARG [A-Z0-9_]+=(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>npm|pypi) depName=(?<depName>\\S+?)(?: versioning=(?<versioning>[a-z0-9-]+?))?(?: extractVersion=(?<extractVersion>\\S+?))?\\s+ARG [A-Z0-9_]+=(?<currentValue>\\S+)"
       ]
     }
   ]
