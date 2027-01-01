@@ -11,18 +11,18 @@
 # CI matrix Python bases. The build selects one with --build-arg PYTHON_IMAGE=...
 # (default: 3.13). Kept as ARGs so Renovate can bump each digest independently.
 # renovate: datasource=docker depName=python
-ARG PYTHON_IMAGE_3_11=python:3.11-slim-trixie@sha256:db3ff2e1800a8581e2c48a27c3995339d47bdf046da21c7627accd3d51053a93
+ARG PYTHON_IMAGE_3_11=python:3.11-slim-trixie@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
 # renovate: datasource=docker depName=python
-ARG PYTHON_IMAGE_3_13=python:3.13-slim-trixie@sha256:6771159cd4fa5d9bba1258caf0b82e6b73458c694d178ad97c5e925c2d0e1a91
+ARG PYTHON_IMAGE_3_13=python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 # renovate: datasource=docker depName=python
-ARG PYTHON_IMAGE_3_14=python:3.14-slim-trixie@sha256:cea0e6040540fb2b965b6e7fb5ffa00871e632eef63719f0ea54bca189ce14a6
+ARG PYTHON_IMAGE_3_14=python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
 ARG PYTHON_IMAGE=${PYTHON_IMAGE_3_13}
 
 # uv from Docker Hub (astral/uv): Astral publishes the same digests there as on
 # ghcr.io/astral-sh/uv, but only Docker Hub exposes release dates, which Renovate
 # needs to apply minimumReleaseAge to uv itself.
-FROM astral/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
-FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS node
+FROM astral/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS node
 FROM ${PYTHON_IMAGE}
 
 LABEL org.opencontainers.image.description="A minimal Docker image with Python and essential CI tools, ready for running tests, builds, and other automation tasks."
@@ -30,7 +30,7 @@ LABEL org.opencontainers.image.description="A minimal Docker image with Python a
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=11.21.3
 # renovate: datasource=pypi depName=pip versioning=pep440
-ARG PIP_VERSION=26.3
+ARG PIP_VERSION=26.3.1
 # Supply-chain cooldown window in days (see the RUN that writes the configs below).
 ARG COOLDOWN_DAYS=7
 
